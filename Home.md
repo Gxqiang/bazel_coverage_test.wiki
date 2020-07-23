@@ -26,7 +26,7 @@ Building a C++ Project
 一个或多个BUILD文件，这些文件告诉Bazel如何构建项目的不同部分。（工作区中包含BUILD文件的目录是一个包。）  
 
 了解BUILD文件  
-待汉化补充  
+待 ~~汉化~~ 补充  
 
 
 
