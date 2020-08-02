@@ -47,20 +47,29 @@ export PATH="$PATH:$HOME/bin"
     `-- hello-test.cc  
 
 
+执行如下命令，获取代码覆盖率结果
+
+bazel coverage -s --instrument_test_targets=true --instrumentation_filter="/test[/:],/main[/:]" --combined_report=lcov   //... 
+genhtml -0 ./coverage_result  ./bazel-out/_coverage/_coervage_report.dat
+
+注意事项：
+1、test目录下为基于gtest编写的测例，使用bazel coverage 启动代码覆盖率测试必须含有测试项，如本示例中的cc_test，否则bazel不会启动代码覆盖测试。
+2、bazel coverage自动分析代码覆盖率结果，但是对gcov版本有要求，gcov需要有-i选项。
+3、注意参数--instrument_test_targets，--instrumentation_filter，--instrument_test_targets=true表明统计结果时包含测试代码，--instrumentation_filter用于屏蔽一些不想统计的代码。详细说明参考bazel的参数介绍。
 
 
+相关依赖：
+1、bazel_tools
+2、remote_coverage_tools
+3、gtest
 
-
-
-
-
-
-
-
-
-
-
-
+拓展：
+查找资料时有人提到可以将genhtml的步骤写成rules，只需执行bazel coverage -s --instrument_test_targets=true --instrumentation_filter="/test[/:],/main[/:]" --combined_report=lcov   //... 即可以得到html结果。（https://stackoverflow.com/questions/46447218/using-bazel-to-generate-coverage-report/46527069#46527069 ）
+但是网上未找到实现方法，官方给出的使用方法是bazel coverage 得到。dat文件后，调用genhtml作转换（https://github.com/bazelbuild/rules_scala/blob/master/docs/coverage.md ）。
+github上搜索大多数用法都与官方相同，如
+https://github.com/hchauvin/bazel-coverage-report  
+https://github.com/blaizard/cpp-async/blob/51d5d24a9f8c69482639161a0334c7cb0cb27247/tools/coverage/coverage.py 
+所以这里采用官方相同的用法。
 
 
 
@@ -79,8 +88,7 @@ Tags: changes_inputs, affects_outputs, loading_and_analysis
 When coverage is enabled, specifies whether to consider instrumenting test rules. When set, test rules included by --instrumentation_filter  are instrumented. Otherwise, test rules are always excluded from coverage instrumentation.  
 Tags: affects_outputs  
 
---instrumentation_filter=<a comma-separated list of regex expressions with prefix '-' specifying excluded paths> default: "-/javatests[/:],-/test/java[/:]"  
-When coverage is enabled, only rules with names included by the specified regex-based filter will be instrumented. Rules prefixed with '-' are excluded instead. Note that only non-test rules are instrumented unless --instrument_test_targets is enabled.  
+--instrumentation_filter=<a comma-separated list of regex expressions with prefix '-' specifying excluded paths> default: "-/javatests[/:],-/test/java[/:]"  When coverage is enabled, only rules with names included by the specified regex-based filter will be instrumented. Rules prefixed with '-' are excluded instead. Note that only non-test rules are instrumented unless --instrument_test_targets is enabled.  
 Tags: affects_outputs  
 
 
@@ -88,14 +96,8 @@ Tags: affects_outputs
 bazel coverage -s --instrument_test_targets=true --instrumentation_filter="/test[/:],/main[/:]" --combined_report=lcov   //...  
 
 
-https://stackoverflow.com/questions/46447218/using-bazel-to-generate-coverage-report/46527069#46527069  
-可以bazel实现  
-https://github.com/hchauvin/bazel-coverage-report  
-https://github.com/blaizard/cpp-async/blob/51d5d24a9f8c69482639161a0334c7cb0cb27247/tools/coverage/coverage.py  
-后接 genhtml  
+ 
 
-https://github.com/bazelbuild/rules_scala/blob/master/docs/coverage.md  
-官方自己的使用方法  
 
 
 
