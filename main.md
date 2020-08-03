@@ -62,6 +62,7 @@ genhtml -0 ./coverage_result  ./bazel-out/_coverage/_coervage_report.dat
 1、bazel_tools
 2、remote_coverage_tools
 3、gtest
+4、remote_coverage_tools/     remote_java_tools_darwin/  remote_java_tools_linux/   remote_java_tools_windows/ remotejdk11_linux/  
 
 拓展：
 查找资料时有人提到可以将genhtml的步骤写成rules，只需执行bazel coverage -s --instrument_test_targets=true --instrumentation_filter="/test[/:],/main[/:]" --combined_report=lcov   //... 即可以得到html结果。（https://stackoverflow.com/questions/46447218/using-bazel-to-generate-coverage-report/46527069#46527069 ）
